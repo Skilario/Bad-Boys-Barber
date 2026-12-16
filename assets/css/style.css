@@ -2276,3 +2276,34 @@ body { -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .video-modal, .video-modal.open, .reel-portada, .reel-play { transition: none; }
 }
+
+
+/* ============================================================
+   ÍCONOS DIBUJADOS (Academia y Barber Host), en lugar de emojis
+   ============================================================ */
+.feature-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(255, 187, 0, 0.28);
+  border-radius: 10px;
+}
+.feature-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: var(--amarillo);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.academia-content .feature-text { margin-bottom: 0; }
+
+/* Celular: "Sacar turno" siempre a mano en la barra de arriba */
+@media (max-width: 900px) {
+  .nav-cta { display: inline-flex; margin-left: auto; padding: 10px 14px; font-size: 10.5px; }
+  .nav-cta span { display: none; }
+  .hamburger { margin-left: 0; padding: 20px 4px 20px 8px; }
+}
+
+.footer-credito { color: var(--amarillo); }
+.footer-credito:hover { text-decoration: underline; }
