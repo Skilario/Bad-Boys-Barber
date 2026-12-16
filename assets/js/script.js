@@ -507,17 +507,23 @@ if (formularioContacto) {
 
   function abrir(link) {
     const { video, videoSrc, videoTitulo = 'Video' } = link.dataset;
+    const instagram = () => {
+      const iframe = document.createElement('iframe');
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.title = videoTitulo;
+      iframe.src = `https://www.instagram.com/p/${video}/embed/`;
+      return iframe;
+    };
     let player;
     if (videoSrc) {
       player = document.createElement('video');
       player.controls = player.autoplay = player.playsInline = true;
+      // si falta el MP4, se usa la versión de Instagram
+      player.addEventListener('error', () => { if (player.isConnected) player.replaceWith(instagram()); });
       player.src = videoSrc;
     } else {
-      player = document.createElement('iframe');
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      player.title = videoTitulo;
-      player.src = `https://www.instagram.com/p/${video}/embed/`;
+      player = instagram();
     }
     marco.replaceChildren(player);
     modal.querySelector('.video-modal__titulo').textContent = videoTitulo;
