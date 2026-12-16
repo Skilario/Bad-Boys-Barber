@@ -475,3 +475,73 @@ if (formularioContacto) {
     });
   }, { passive: true });
 })();
+
+/* ============================================================
+   VIDEO DE INSTAGRAM — se abre encima de la página (como en Barber Host)
+   Sirve para cualquier link con data-video="CÓDIGO_DEL_POST".
+   Con data-video-src="assets/video/x.mp4" usa el video propio.
+   ============================================================ */
+(() => {
+  const links = document.querySelectorAll('a[data-video]');
+  if (!links.length) return;
+
+  const modal = document.createElement('div');
+  modal.className = 'video-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Reproductor de video');
+  modal.innerHTML = `
+    <div class="video-modal__caja">
+      <button class="video-modal__cerrar" type="button" aria-label="Cerrar video">×</button>
+      <div class="video-modal__marco"></div>
+      <div class="video-modal__barra">
+        <span class="video-modal__titulo"></span>
+        <a class="video-modal__link" target="_blank" rel="noopener">Abrir en Instagram ↗</a>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  const marco  = modal.querySelector('.video-modal__marco');
+  const cerrar = modal.querySelector('.video-modal__cerrar');
+  let ultimoFoco = null;
+
+  function abrir(link) {
+    const { video, videoSrc, videoTitulo = 'Video' } = link.dataset;
+    let player;
+    if (videoSrc) {
+      player = document.createElement('video');
+      player.controls = player.autoplay = player.playsInline = true;
+      player.src = videoSrc;
+    } else {
+      player = document.createElement('iframe');
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.title = videoTitulo;
+      player.src = `https://www.instagram.com/p/${video}/embed/`;
+    }
+    marco.replaceChildren(player);
+    modal.querySelector('.video-modal__titulo').textContent = videoTitulo;
+    modal.querySelector('.video-modal__link').href = link.href;
+    ultimoFoco = link;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    cerrar.focus();
+  }
+
+  function cerrarModal() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    marco.replaceChildren(); // corta el audio
+    if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
+  }
+
+  links.forEach(link => link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // abrir en pestaña nueva, como siempre
+    e.preventDefault();
+    abrir(link);
+  }));
+  cerrar.addEventListener('click', cerrarModal);
+  modal.addEventListener('click', e => { if (e.target === modal) cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+})();

@@ -204,3 +204,27 @@ section{padding-block:clamp(48px,7vw,88px)}
 }
 
 .ev .body{align-content:start}
+
+
+/* Inicio: encuadre de la foto nueva (la cara va en el tercio de arriba) */
+.hero-photo .hero-img{object-position:50% 12%}
+@media (max-width:560px){.hero-photo .hero-img{object-position:50% 14%}}
+
+/* Link a Instagram dentro de una tarjeta de evento */
+.ev-ig{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:500 12px/1.3 var(--f-mono);color:var(--yellow);text-decoration:none}
+.ev-ig:hover{text-decoration:underline}
+.ev-ig .logo-ig{width:20px;height:20px;flex:none}
+/* Los textos arrancan todos a la misma altura, pegados a la foto */
+.ev{grid-template-rows:auto 1fr}
+/* 5 eventos: en compu entran los cinco en una fila; en pantallas medianas, 3 + 2 */
+@media (min-width:1100px) and (max-width:1199px){.ev-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1200px){
+  .ev-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .ev .body{padding:16px 14px 18px}
+  .ev h3{font-size:22px}
+  .ev .role{font-size:10px;letter-spacing:.06em;padding:7px 10px}
+  .ev-ig{font-size:11px;letter-spacing:-.02em;gap:6px}
+}
+
+/* Con un video abierto, los botones flotantes no tapan los controles */
+body.modal-open .ig-float,body.modal-open .wa-float{display:none}

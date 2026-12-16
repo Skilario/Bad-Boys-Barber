@@ -168,11 +168,8 @@
 <header class="hero" id="top">
   <div class="hero-photo">
     <picture>
-      <!-- Celular: recorte propio con la cara arriba, así el título no la tapa.
-           WebP (más liviano) con tamaños para cada pantalla; JPG de respaldo. -->
-      <source media="(max-width: 560px)" type="image/webp" srcset="assets/img/eze/eze-hero-mobile-600.webp 600w, assets/img/eze/eze-hero-mobile.webp 900w" sizes="100vw">
-      <source type="image/webp" srcset="assets/img/eze/eze-hero-600.webp 600w, assets/img/eze/eze-hero.webp 900w" sizes="(max-width: 760px) 100vw, 780px">
-      <img id="hero-img" class="hero-img" src="assets/img/eze/eze-hero.webp" width="900" height="1488" fetchpriority="high" alt="Ezequiel Farias con el micrófono en un evento de barbería, con el público atrás">
+      <!-- Una sola foto para compu y celular: el encuadre se ajusta en guiado.css -->
+      <img id="hero-img" class="hero-img" src="assets/img/eze/eze-barber-host-microfono.webp" srcset="assets/img/eze/eze-barber-host-microfono-600.webp 600w, assets/img/eze/eze-barber-host-microfono.webp 854w" sizes="(max-width: 760px) 100vw, 780px" width="854" height="1280" fetchpriority="high" alt="Ezequiel Farias sonriendo con el micrófono en un evento de barbería, con el delantal de Bad Boys">
     </picture>
   </div>
   <div class="spot" aria-hidden="true"></div>
@@ -418,6 +415,10 @@
       <article class="ev rv">
         <div class="photo ev-img"><img src="assets/img/eventos/reyes-del-filo.webp" srcset="assets/img/eventos/reyes-del-filo-600.webp 600w, assets/img/eventos/reyes-del-filo.webp 854w" sizes="(max-width: 620px) 76vw, (max-width: 1099px) 50vw, 25vw" width="854" height="1280" alt="Ezequiel Farias con el micrófono en Reyes del Filo" style="object-position:50% 22%" loading="lazy" decoding="async"></div>
         <div class="body"><span class="role"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Rol: Barber Host</span><h3>Reyes del Filo</h3><p>Conducción y animación del evento, micrófono en mano.</p></div>
+      </article>
+      <article class="ev rv">
+        <div class="photo ev-img"><img src="assets/img/eventos/estilo-y-actitud.webp" srcset="assets/img/eventos/estilo-y-actitud-600.webp 600w, assets/img/eventos/estilo-y-actitud.webp 1122w" sizes="(max-width: 620px) 76vw, (max-width: 1099px) 50vw, 25vw" width="1122" height="1402" alt="Flyer de Estilo &amp; Actitud by Bad Boys: una nueva plataforma para la cultura barber" loading="lazy" decoding="async"></div>
+        <div class="body"><span class="role"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Rol: Barber Host</span><h3>Estilo &amp; Actitud<small>by Bad Boys</small></h3><p>Seminario con identidad propia: formación, inspiración y proyección profesional.</p><a class="ev-ig" href="https://www.instagram.com/estiloyactitud.barber/" target="_blank" rel="noopener"><span class="logo-ig"><svg><use href="#ig"/></svg></span>@estiloyactitud.barber ↗</a></div>
       </article>
     </div>
 
