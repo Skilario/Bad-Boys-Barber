@@ -26,7 +26,7 @@ barber-host/
 │   │   └── perf.css            ajustes de velocidad (va último)
 │   ├── img/
 │   │   ├── brand/              logo-badboys.webp, og-barber-host.jpg (imagen al compartir), barberhost*.webp, icons
-│   │   ├── eze/                fotos de Ezequiel: eze-hero, eze-hero-mobile (recorte para celu), eze-en-vivo, eze-silla-escenario, eze-trofeos 
+│   │   ├── eze/                fotos de Ezequiel: eze-barber-host-microfono (inicio), eze-en-vivo, eze-silla-escenario, eze-trofeos 
 │   │   ├── fondos/             fondo-contrato
 │   │   ├── eventos/            flyers de eventos 
 │   │   └── covers/             portadas de reels y YouTube (.webp; .jpg de original)

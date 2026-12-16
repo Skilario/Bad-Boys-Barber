@@ -2135,3 +2135,144 @@ body { -webkit-font-smoothing: antialiased; }
 .bh-img:focus-visible .bh-ver-mas { background: #ffc400; color: #0a0a08; box-shadow: 0 0 22px rgba(255, 196, 0, 0.6); }
 @keyframes bhMasNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { .bh-ver-mas b { animation: none; } }
+
+
+/* ============================================================
+   ACADEMIA — video de Instagram
+   Tarjeta + reproductor encima de la página, como en Barber Host
+   ============================================================ */
+.reel-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 187, 0, 0.28);
+  background: var(--negro);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.reel-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.85) 100%);
+}
+.reel-card:hover { border-color: var(--amarillo); box-shadow: 0 0 45px rgba(255, 187, 0, 0.16); }
+.academia-img-wrap .reel-card .reel-portada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 1.2s ease;
+}
+.reel-card:hover .reel-portada { transform: scale(1.05); }
+.reel-ig {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 28%;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+.reel-ig svg { width: 62%; height: 62%; fill: none; stroke: #fff; stroke-width: 2; }
+.reel-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  box-shadow: 0 0 34px rgba(255, 187, 0, 0.45);
+  transition: transform var(--transicion);
+}
+.reel-play svg { width: 28px; height: 28px; fill: var(--negro); }
+.reel-card:hover .reel-play { transform: scale(1.1); }
+.reel-pie {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.reel-pie b {
+  font: 400 clamp(1.5rem, 3vw, 2.1rem)/1 var(--fuente-display);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+.reel-pie span {
+  flex: none;
+  font: 500 0.7rem/1 var(--fuente-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amarillo);
+}
+
+/* Reproductor */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 5, 4, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+.video-modal.open { opacity: 1; visibility: visible; transition: opacity 0.35s; }
+.video-modal__caja { position: relative; display: grid; gap: 12px; width: min(400px, 100%); }
+.video-modal__marco {
+  position: relative;
+  height: min(76vh, 720px);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+.video-modal__marco iframe,
+.video-modal__marco video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-modal__barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.video-modal__titulo { font: 400 1.15rem/1.1 var(--fuente-display); text-transform: uppercase; }
+.video-modal__link {
+  flex: none;
+  font: 500 0.7rem/1 var(--fuente-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amarillo);
+}
+.video-modal__cerrar {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: var(--negro-2);
+  color: var(--blanco);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.video-modal__cerrar:hover { border-color: var(--amarillo); }
+@media (prefers-reduced-motion: reduce) {
+  .video-modal, .video-modal.open, .reel-portada, .reel-play { transition: none; }
+}
