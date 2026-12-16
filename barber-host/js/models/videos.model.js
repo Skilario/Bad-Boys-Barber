@@ -26,7 +26,7 @@ BH.models.Videos = {
   ],
 
   reels: [
-    { id: 'galeria-ibera', title: 'Bad Boys en Galería Iberá', src: 'assets/video/bad-boys-galeria-ibera.mp4', igLink: false, cover: 'assets/img/covers/reel-bad-boys-galeria-ibera.webp', alt: 'Portada: Eze con el micrófono y todo el grupo de Bad Boys en la Galería Iberá' },
+    { id: 'galeria-ibera', title: 'Bad Boys en Galería Iberá', src: 'assets/video/galeria-ibera.mp4', igLink: false, cover: 'assets/img/covers/reel-bad-boys-galeria-ibera.webp', alt: 'Portada: Eze con el micrófono y todo el grupo de Bad Boys en la Galería Iberá' },
     { id: 'Dd2aSxax1hA', title: 'El Barber Host',          src: 'assets/video/REEL1.mp4', cover: 'assets/img/covers/reel-el-barber-host.webp',          alt: 'Portada: El Barber Host' },
     { id: 'DdU86JtR4Dw', title: 'Barber vs Barber',        src: 'assets/video/REEL2.mp4', cover: 'assets/img/covers/reel-barber-vs-barber.webp',        alt: 'Portada: Eze conduciendo Barber vs Barber' },
     { id: 'DcCj8ehxcgs', title: 'Un día siendo el dueño',  src: '', cover: 'assets/img/covers/reel-un-dia-siendo-el-dueno.webp',  alt: 'Portada: Eze con gorra roja' },
