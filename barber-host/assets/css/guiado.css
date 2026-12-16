@@ -228,3 +228,7 @@ section{padding-block:clamp(48px,7vw,88px)}
 
 /* Con un video abierto, los botones flotantes no tapan los controles */
 body.modal-open .ig-float,body.modal-open .wa-float{display:none}
+
+/* Crédito del footer, todo en amarillo */
+footer .credito,footer .credito a{color:var(--yellow)}
+footer .credito a:hover{text-decoration:underline}
